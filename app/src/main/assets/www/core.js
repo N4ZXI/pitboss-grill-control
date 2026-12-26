@@ -15,11 +15,14 @@ loadModelData();
 // ---------- helpers ----------
 const $=id=>document.getElementById(id);
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}}; let cfg=Object.assign({ip:'',board:'PBL',model:'PB1150PS2'},LS.get('pb_cfg',{}));
-let A=Object.assign({reach:true,runaway:true,flameout:true,errors:true},LS.get('pb_alarms',{}));
-let sch=Object.assign({start:225,steps:[{on:false,temp:250,min:30},{on:false,temp:275,min:60},{on:false,temp:300,min:90},{on:false,temp:325,min:120}],running:false,startedAt:0,applied:0},LS.get('pb_sch',{}));
-let evLog=LS.get('pb_events',[]);
-function saveCfg(){LS.set('pb_cfg',cfg);} function saveA(){LS.set('pb_alarms',A);} function saveSch(){LS.set('pb_sch',sch);} function saveEv(){LS.set('pb_events',evLog.slice(0,30));}
+const LSget=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
+const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const LS={get:LSget,set:LSset};
+let cfg=Object.assign({ip:'',board:'PBL',model:'PB1150PS2'},LSget('pb_cfg',{}));
+let A=Object.assign({reach:true,runaway:true,flameout:true,errors:true},LSget('pb_alarms',{}));
+let sch=Object.assign({start:225,steps:[{on:false,temp:250,min:30},{on:false,temp:275,min:60},{on:false,temp:300,min:90},{on:false,temp:325,min:120}],running:false,startedAt:0,applied:0},LSget('pb_sch',{}));
+let evLog=LSget('pb_events',[]);
+function saveCfg(){LSset('pb_cfg',cfg);} function saveA(){LSset('pb_alarms',A);} function saveSch(){LSset('pb_sch',sch);} function saveEv(){LSset('pb_events',evLog.slice(0,30));}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('show'),2600);}
 function d3(b,o){if(o==null||o+2>=b.length)return null;const h=b[o],t=b[o+1],u=b[o+2];if(h>9||t>9||u>9)return null;const v=h*100+t*10+u;return v===960?null:v;}
 function hex(s){const a=[];for(let i=0;i+1<s.length;i+=2)a.push(parseInt(s.substr(i,2),16));return a;}
