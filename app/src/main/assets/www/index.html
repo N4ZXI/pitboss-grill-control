@@ -16,7 +16,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 input,select{font:inherit;color:var(--txt);background:#0c0f14;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
 input:focus,select:focus{border-color:var(--acc)}
 .hidden{display:none!important}
-/* header */
 header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
 .brand{font-weight:800;letter-spacing:.14em;font-size:12px;color:var(--acc)}
 .sub{font-size:18px;font-weight:700;margin-top:2px}
@@ -24,14 +23,12 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
 .dot{width:9px;height:9px;border-radius:50%;background:#555;display:inline-block;margin-right:5px}
 .dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .dot.err{background:var(--red)}
-/* alarm bar */
 #alarmBar{position:sticky;top:0;z-index:30;padding:10px 14px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #5a1d1d;background:linear-gradient(90deg,#4a1414,#3a1010)}
 #alarmBar.reach{background:linear-gradient(90deg,#134a2a,#0f3a22);border-bottom-color:#1f7a48}
 #alarmBar .at{flex:1;min-width:0}
 #alarmBar .at b{display:block;font-size:13px;letter-spacing:.06em}
 #alarmBar .at span{font-size:12px;color:#e6d6d6;display:block}
 #alarmBar button{border:0;border-radius:8px;padding:9px 12px;background:#fff;color:#111;font-weight:700;font-size:12px}
-/* tabs */
 nav.tabs{display:flex;gap:6px;padding:8px 12px;position:sticky;top:0;background:var(--bg);z-index:20;border-bottom:1px solid var(--line)}
 nav.tabs button{flex:1;padding:9px 0;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.08em}
 nav.tabs button.active{background:var(--card2);color:var(--txt);border-color:var(--line)}
@@ -41,7 +38,6 @@ section.tab.active{display:flex}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
 .card h2{margin:0 0 10px;font-size:11px;letter-spacing:.12em;color:var(--mut);font-weight:700}
 .lbl{font-size:10px;letter-spacing:.12em;color:var(--mut);font-weight:700}
-/* gauge */
 .gwrap{display:flex;flex-direction:column;align-items:center;padding:6px 0 2px}
 .gauge{position:relative;width:250px;height:250px}
 .gauge svg{width:100%;height:100%;display:block}
@@ -52,7 +48,6 @@ section.tab.active{display:flex}
 .gset b{color:var(--acc2);font-size:14px}
 .gstate{margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.12em;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
 .gstate.on{background:var(--okd);border-color:var(--ok);color:#fff}
-/* pills */
 .pills{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
 .pill{display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 2px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--mut)}
 .pill i{width:9px;height:9px;border-radius:50%;background:#3a4350;display:block}
@@ -60,11 +55,9 @@ section.tab.active{display:flex}
 .pill.on i{background:#6cff9f;box-shadow:0 0 8px #6cff9f}
 .pill.warn{border-color:#b83737;background:#4a1a1a;color:#fff}
 .pill.warn i{background:#ff6b6b;box-shadow:0 0 8px #ff6b6b}
-/* probes */
 .probes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .probe{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center}
 .probe .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
-/* set temp */
 .setrow{display:flex;gap:8px;align-items:center;margin-bottom:10px}
 .setbig{font-size:34px;font-weight:800;color:var(--acc2);font-variant-numeric:tabular-nums;flex:1}
 .setbig small{font-size:14px;color:var(--mut);font-weight:700}
@@ -72,8 +65,6 @@ section.tab.active{display:flex}
 .lad button{padding:8px 0;border-radius:8px;background:var(--card2);border:1px solid var(--line);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
 .lad button.d{color:var(--mut);border-style:dashed}
 .lad button.sel{background:var(--acc);border-color:var(--acc);color:#111}
-.custom{display:flex;gap:8px;margin-top:10px}
-.custom input{width:96px}
 .btn{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:13px 14px;font-weight:700;font-size:13px;letter-spacing:.03em}
 .btn:active{transform:scale(.98)}
 .btn.primary{background:linear-gradient(180deg,#ff8a3d,#f26a1b);border-color:#ff9d5c;color:#16110c}
@@ -86,7 +77,6 @@ section.tab.active{display:flex}
 .ctlrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ctlrow .btn{padding:18px 10px;font-size:14px}
 .foot{font-size:11px;color:var(--mut);text-align:center;padding:2px 0 6px}
-/* schedule */
 .stage{display:grid;grid-template-columns:26px 1fr 1fr 30px;gap:8px;align-items:center;margin-bottom:8px}
 .stage input[type=number]{width:100%;padding:9px}
 .stage input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
@@ -94,7 +84,6 @@ section.tab.active{display:flex}
 .stage .unit{font-size:11px;color:var(--mut)}
 .hint{font-size:12px;color:var(--mut);line-height:1.45}
 .status{font-size:12px;color:var(--acc2);margin-top:8px;min-height:16px}
-/* alarms */
 .tog{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .tog:last-child{border-bottom:0}
 .tog .tt{flex:1}
@@ -106,7 +95,6 @@ section.tab.active{display:flex}
 .sw.on:after{left:23px}
 .evlog{font-size:11px;color:var(--mut);max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:6px}
 .evlog div b{color:var(--txt)}
-/* setup */
 .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
 .field label{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.06em}
 .field input,.field select{width:100%}
@@ -114,7 +102,6 @@ pre.log{background:#0a0c10;border:1px solid var(--line);border-radius:10px;paddi
 .kv{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px dashed var(--line)}
 .kv:last-child{border-bottom:0}
 .kv span{color:var(--mut)}
-/* modal + toast */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;display:flex;align-items:center;justify-content:center;padding:18px}
 .modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:360px;width:100%}
 .modal h3{margin:0 0 8px;font-size:17px}
@@ -141,7 +128,6 @@ pre.log{background:#0a0c10;border:1px solid var(--line);border-radius:10px;paddi
  <button data-tab="setup">SETUP</button>
 </nav>
 <main>
-<!-- ================= GRILL ================= -->
 <section class="tab active" id="tab-grill">
  <div class="card">
   <div class="gwrap">
@@ -163,16 +149,14 @@ pre.log{background:#0a0c10;border:1px solid var(--line);border-radius:10px;paddi
    <div class="pill" id="p-on"><i></i>POWER</div>
    <div class="pill" id="p-fan"><i></i>FAN</div>
    <div class="pill" id="p-aug"><i></i>AUGER</div>
-   <div class="pill" id="p-hot"><i></i>IGNITER</div>
+   <div class="pill" id="p-hot"><i></i>IGNITER</i></div>
    <div class="pill" id="p-prm"><i></i>FEED</div>
   </div>
  </div>
-
  <div class="card">
   <h2>MEAT PROBES</h2>
   <div class="probes" id="probes"></div>
  </div>
-
  <div class="card">
   <h2>TARGET TEMPERATURE</h2>
   <div class="setrow">
@@ -182,7 +166,6 @@ pre.log{background:#0a0c10;border:1px solid var(--line);border-radius:10px;paddi
   </div>
   <div class="lad" id="lad"></div>
  </div>
-
  <div class="card">
   <h2>GRILL CONTROL</h2>
   <div class="ctlrow">
@@ -197,8 +180,6 @@ pre.log{background:#0a0c10;border:1px solid var(--line);border-radius:10px;paddi
  </div>
  <div class="foot" id="foot">—</div>
 </section>
-
-<!-- ================= SCHEDULE ================= -->
 <section class="tab" id="tab-schedule">
  <div class="card">
   <h2>COOK SCHEDULE</h2>
@@ -218,8 +199,6 @@ pre.log{background:#0a0c10;border:1px solid var(--line);border-radius:10px;paddi
   <div class="status" id="schStatus">Schedule is off.</div>
  </div>
 </section>
-
-<!-- ================= ALARMS ================= -->
 <section class="tab" id="tab-alarms">
  <div class="card">
   <h2>ALARM SETTINGS</h2>
@@ -240,8 +219,6 @@ pre.log{background:#0a0c10;border:1px solid var(--line);border-radius:10px;paddi
   <div class="evlog" id="evLog"><div>No events yet.</div></div>
  </div>
 </section>
-
-<!-- ================= SETUP ================= -->
 <section class="tab" id="tab-setup">
  <div class="card">
   <h2>GRILL CONNECTION</h2>
@@ -269,7 +246,6 @@ pre.log{background:#0a0c10;border:1px solid var(--line);border-radius:10px;paddi
  </div>
 </section>
 </main>
-
 <div id="modal" class="modal hidden">
  <div class="box">
   <h3 id="mTitle"></h3>
@@ -281,23 +257,7 @@ pre.log{background:#0a0c10;border:1px solid var(--line);border-radius:10px;paddi
  </div>
 </div>
 <div id="toast"></div>
-
-<script>
-const TB={"temp":{"T0":{"tl":24,"t":{"a":2,"c":5,"d":8,"e":11,"f":14,"h":17,"i":20,"g":17},"fh":23},"T1":{"tl":24,"t":{"c":5,"d":8,"e":11,"f":14,"h":17,"i":20,"g":17},"fh":23},"T2":{"tl":30,"t":{"c":8,"d":11,"e":14,"f":17,"h":23,"i":26,"g":20,"a":2,"b":5},"fh":29},"T3":{"tl":27,"t":{"c":5,"d":8,"e":11,"f":14,"h":20,"i":23,"g":17},"fh":26},"T4":{"tl":30,"t":{"c":8,"d":11,"e":14,"f":17,"h":23,"i":26,"g":20},"fh":29},"T5":{"tl":27,"t":{"a":2,"c":5,"d":8,"e":11,"f":14,"h":20,"i":23,"g":17},"fh":26},"T6":{"tl":21,"t":{"c":5,"d":8,"e":11,"h":14,"i":17},"fh":20},"T7":{"tl":22,"t":{"c":5,"d":8,"e":11,"f":14,"h":14,"i":17},"fh":20}},"stat":{"S0":{"sl":41,"s":{"o":21,"1":22,"2":23,"3":24,"4":25,"5":26,"6":27,"7":28,"8":29,"9":30,"F":31,"H":32,"M":33,"L":34,"P":35}},"S1":{"sl":47,"s":{"o":27,"1":28,"2":29,"3":30,"4":31,"5":32,"6":33,"7":34,"8":35,"9":36,"F":37,"H":38,"M":39,"L":40,"P":41}},"S2":{"sl":44,"s":{"o":24,"1":25,"2":26,"3":27,"4":28,"5":29,"6":30,"7":31,"8":32,"9":33,"F":34,"H":35,"M":36,"L":37,"P":38}},"S3":{"sl":36,"s":{"o":18,"1":19,"2":20,"3":21,"4":22,"5":23,"6":24,"7":25,"8":26,"F":27,"H":28,"M":29,"L":30}}},"board":{"LBL":["T0","S0"],"LFS":["T1","S0"],"PBA":["T2","S1"],"PBB":["T2","S1"],"PBC":["T3","S2"],"PBC2":["T3","S2"],"PBD":["T2","S1"],"PBE":["T4","S1"],"PBG":["T3","S2"],"PBL":["T5","S2"],"PBL2":["T5","S2"],"PBL3":["T5","S2"],"PBM":["T6","S3"],"PBM2":["T6","S3"],"PBP":["T5","S2"],"PBT":["T2","S1"],"PBV":["T3","S2"],"PBV2":["T3","S2"],"PBVA":["T7","S2"]}};
-let MODELS={};
-function loadModelData(){
- try{
-  let raw="";
-  if(typeof Native!=="undefined"&&Native.asset){raw=Native.asset("models.json");}
-  else{const x=new XMLHttpRequest();x.open("GET","../models.json",false);x.send();raw=x.responseText;}
-  const d=JSON.parse(raw),incs=d.incs||[],out={};
-  for(const k in d.models){const a=d.models[k];out[k]=[a[0],a[1],a[2],incs[a[3]],a[4],a[5]];}
-  MODELS=out;
- }catch(e){MODELS={};}
-}
-loadModelData();
-
-// ---------- helpers ----------
-const $=id=>document.getElementById(id);
-const sl=ms=>new Promise(r=>setTimeout(r,ms));
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+<script src="core.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
