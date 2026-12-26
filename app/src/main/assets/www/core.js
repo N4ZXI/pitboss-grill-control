@@ -15,7 +15,8 @@ loadModelData();
 // ---------- helpers ----------
 const $=id=>document.getElementById(id);
 const sl=ms=>new Promise(r=>setTimeout(r,ms));
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};\nlet cfg=Object.assign({ip:'',board:'PBL',model:'PB1150PS2'},LS.get('pb_cfg',{}));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let cfg=Object.assign({ip:'',board:'PBL',model:'PB1150PS2'},LS.get('pb_cfg',{}));
 let A=Object.assign({reach:true,runaway:true,flameout:true,errors:true},LS.get('pb_alarms',{}));
 let sch=Object.assign({start:225,steps:[{on:false,temp:250,min:30},{on:false,temp:275,min:60},{on:false,temp:300,min:90},{on:false,temp:325,min:120}],running:false,startedAt:0,applied:0},LS.get('pb_sch',{}));
 let evLog=LS.get('pb_events',[]);
@@ -181,4 +182,3 @@ function fillModels(){
  $('selModel').innerHTML=list.map(m=>'<option value="'+m+'">'+m+'</option>').join('');
  $('selModel').value=list.indexOf(cfg.model)>=0?cfg.model:list[0];
 }
-
