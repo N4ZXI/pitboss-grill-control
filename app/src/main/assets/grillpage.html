@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pit Boss Local</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px system-ui,-apple-system,Segoe UI,sans-serif;background:#15181c;color:#e8e8e8}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#1f242b;border-bottom:1px solid #2d3540}
+h1{font-size:15px;margin:0;font-weight:600}
+#st{font-size:12px;color:#9aa4af;text-align:right}
+main{padding:12px;max-width:720px;margin:auto;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.big{display:flex;gap:12px}
+.box{flex:1;background:#1f242b;border:1px solid #2d3540;border-radius:10px;padding:10px 14px}
+.lbl{display:block;font-size:11px;color:#9aa4af;letter-spacing:.07em}
+.num{font-size:38px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.pill{padding:6px 12px;border-radius:999px;border:1px solid #3a4450;background:#1f242b;color:#8b95a1;font-size:13px}
+.pill.on{background:#1f6f43;border-color:#2f9d62;color:#fff}
+.chip{display:none;padding:5px 10px;border-radius:6px;background:#7a1f1f;color:#fff;font-size:12px}
+.chip.on{display:inline-block}
+.tile{flex:1;min-width:88px;background:#1f242b;border:1px solid #2d3540;border-radius:10px;padding:8px 10px;text-align:center}
+.tile .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.lad{display:flex;flex-wrap:wrap;gap:6px}
+.lad button{min-width:56px;padding:9px 4px;border-radius:8px;background:#1f242b;color:#e8e8e8;border:1px solid #3a4450;font-size:14px;cursor:pointer}
+.lad button.d{border-style:dashed;color:#9aa4af}
+button.act{padding:11px 16px;border-radius:8px;border:1px solid #3a4450;background:#2a3340;color:#fff;font-size:14px;cursor:pointer}
+button.off{background:#8f2222;border-color:#b83737}
+input{width:90px;padding:9px;border-radius:8px;border:1px solid #3a4450;background:#101317;color:#fff;font-size:15px}
+.hid{display:none}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">Pit Boss</h1><span id="st">loading…</span></header>
+<main>
+<section class="big">
+ <div class="box"><span class="lbl">GRILL °F</span><div class="num" id="cur">—</div></div>
+ <div class="box"><span class="lbl">SET °F</span><div class="num" id="set">—</div></div>
+</section>
+<section class="row" id="probes"></section>
+<section class="row" id="pills"></section>
+<section class="row" id="faults"></section>
+<section>
+ <span class="lbl">SET TEMPERATURE LADDER</span>
+ <div class="lad" id="lad" style="margin-top:6px"></div>
+</section>
+<section class="row">
+ <input id="tin" type="number" min="0" max="999" placeholder="0-999" inputmode="numeric">
+ <button class="act" id="go">Set °F</button>
+ <span style="flex:1"></span>
+</section>
+<section class="row">
+ <button class="act" id="bgon">Light Grill</button>
+ <button class="act off" id="boff">Grill Off</button>
+ <button class="act" id="bpon">Prime On</button>
+ <button class="act" id="bpoff">Prime Off</button>
+ <span id="lbox" class="hid">
+  <button class="act" id="blon">Light On</button>
+  <button class="act" id="bloff">Light Off</button>
+ </span>
+</section>
+<script>
+const TB={"temp":{T0:{"tl":24,"t":{"a":2,"c":5,"d":8,"e":11,"f":14,"h":17,"i":20,"g":17},"fh":23},T1:{"tl":24,"t":{"c":5,"d":8,"e":11,"f":14,"h":17,"i":20,"g":17},"fh":23},T2:{"tl":30,"t":{"c":8,"d":11,"e":14,"f":17,"h":23,"i":26,"g":20,"a":2,"b":5},"fh":29},T3:{"tl":27,"t":{"c":5,"d":8,"e":11,"f":14,"h":20,"i":23,"g":17},"fh":26},T4:{"tl":30,"t":{"c":8,"d":11,"e":14,"f":17,"h":23,"i":26,"g":20},"fh":29},T5:{"tl":27,"t":{"a":2,"c":5,"d":8,"e":11,"f":14,"h":20,"i":23,"g":17},"fh":26},T6:{"tl":21,"t":{"c":5,"d":8,"e":11,"h":14,"i":17},"fh":20},T7:{"tl":22,"t":{"c":5,"d":8,"e":11,"f":14,"h":14,"i":17},"fh":20}},"stat":{S0:{"sl":41,"s":{"o":21,"1":22,"2":23,"3":24,"4":25,"5":26,"6":27,"7":28,"8":29,"9":30,"F":31,"H":32,"M":33,"L":34,"P":35}},S1:{"sl":47,"s":{"o":27,"1":28,"2":29,"3":30,"4":31,"5":32,"6":33,"7":34,"8":35,"9":36,"F":37,"H":38,"M":39,"L":40,"P":41}},S2:{"sl":44,"s":{"o":24,"1":25,"2":26,"3":27,"4":28,"5":29,"6":30,"7":31,"8":32,"9":33,"F":34,"H":35,"M":36,"L":37,"P":38}},S3:{"sl":36,"s":{"o":18,"1":19,"2":20,"3":21,"4":22,"5":23,"6":24,"7":25,"8":26,"F":27,"H":28,"M":29,"L":30}}},"board":{LBL:["T0","S0"],LFS:["T1","S0"],PBA:["T2","S1"],PBB:["T2","S1"],PBC:["T3","S2"],PBC2:["T3","S2"],PBD:["T2","S1"],PBE:["T4","S1"],PBG:["T3","S2"],PBL:["T5","S2"],PBL2:["T5","S2"],PBL3:["T5","S2"],PBM:["T6","S3"],PBM2:["T6","S3"],PBP:["T5","S2"],PBT:["T2","S1"],PBV:["T3","S2"],PBV2:["T3","S2"],PBVA:["T7","S2"]}};
+const CFG={"board":"PBL","model":"PB1150PS2","min":180,"max":500,"inc":"180/190/200/210/220/230/240/250/260/270/280/290/300/325/350/375/400/450/500","probes":4,"lights":false};
+const BT=TB.board[CFG.board];
+if(!BT)throw new Error("unknown board: "+CFG.board);
+const TT=TB.temp[BT[0]],ST=TB.stat[BT[1]];
+const INC=CFG.inc.split("/").map(Number);
+const TF={a:"p1Target",b:"p2Target",c:"p1Temp",d:"p2Temp",e:"p3Temp",f:"p4Temp",g:"smokerActTemp",h:"grillSetTemp",i:"grillTemp"};
+const SF={o:"moduleIsOn","1":"err1","2":"err2","3":"err3","4":"highTempErr","5":"fanErr","6":"hotErr","7":"motorErr","8":"noPellets","9":"erL","F":"fanState","H":"hotState","M":"motorState","L":"lightState","P":"primeState"};
+const $=function(i){return document.getElementById(i);};
+const sl=function(ms){return new Promise(function(r){setTimeout(r,ms);});};
+function hex(s){let a=[];for(let i=0;i+1<s.length;i+=2)a.push(parseInt(s.substr(i,2),16));return a;}
+function d3(b,o){if(o==null||o+2>=b.length)return null;const h=b[o],t=b[o+1],u=b[o+2];if(h>9||t>9||u>9)return null;const v=h*100+t*10+u;return v===960?null:v;}
+function decT(x){const b=hex(x||"");if(b.length<TT.tl||b[0]!==254||b[1]!==12)return null;const o={};for(const k in TT.t)o[TF[k]]=d3(b,TT.t[k]);o.isF=b[TT.fh]===1;return o;}
+function decS(x){const b=hex(x||"");if(b.length<ST.sl||b[0]!==254||b[1]!==11)return null;const o={};for(const k in ST.s)o[SF[k]]=b[ST.s[k]]===1;return o;}
+function fv(v,isf){return v==null?null:(isf===false?Math.round(v*9/5+32):v);}
+function txt(v){return v==null?"—":v+"°";}
+let S=null,F=null,busy=false;
+async function rpc(method,params){
+ const r=await fetch("/rpc",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({id:1,method:method,params:params||{}})});
+ if(!r.ok)throw new Error("http "+r.status);
+ const j=await r.json();
+ if(j&&j.error)throw new Error((j.error&&j.error.message)||String(j.error&&j.error.code));
+ return j?j.result:null;
+}
+function msg(t){const e=$("st");if(e)e.textContent=t;}
+function draw(){
+ $("cur").textContent=S?txt(fv(S.grillTemp,S.isF)):"—";
+ const st=S?S.grillSetTemp:null;
+ $("set").textContent=st==null?"—":(st===0?"OFF":txt(fv(st,S.isF)));
+ for(let i=1;i<=CFG.probes;i++){const e=$("p"+i);if(e)e.textContent=S?txt(fv(S["p"+i+"Temp"],S.isF)):"—";}
+ const fl=[["pf","fanState"],["pa","motorState"],["pp","primeState"],["pi","hotState"]];
+ for(const p of fl){const on=!!(F&&F[p[1]]===true);const e=$(p[0]);if(e)e.className="pill"+(on?" on":"");}
+ for(const k of ["err1","err2","err3","highTempErr","fanErr","hotErr","motorErr","erL","noPellets"]){const on=!!(F&&F[k]===true);const e=$("f-"+k);if(e)e.className="chip"+(on?" on":"");}
+}
+async function refresh(n){
+ let r=null,err="";
+ for(let i=0;i<n;i++){
+  try{r=await rpc("PB.GetState");}catch(e){r=null;err=(e&&e.message)||"error";}
+  const t=(r&&typeof r==="object")?decT(r.sc_12||""):null;
+  if(t)break;
+  if(i<n-1)await sl(500);
+ }
+ if(r&&typeof r==="object"){
+  const t=decT(r.sc_12||"");
+  const s=decS(r.sc_11||"");
+  if(t){S=t;if(s)F=s;msg("live · "+new Date().toLocaleTimeString());}
+  else{S=null;msg("no frame yet");}
+ }else{msg(err||"offline");}
+ draw();
+}
+async function cmd(h){
+ msg("sending "+h+" …");
+ try{await rpc("PB.SendMCUCommand",{command:h});}catch(e){msg("error: "+((e&&e.message)||"failed"));return;}
+ await sl(300);
+ await refresh(6);
+}
+function setT(n){
+ n=Math.floor(Number(n));
+ if(!isFinite(n))return;
+ n=Math.max(0,Math.min(999,n));
+ const ds=("00"+n).slice(-3);
+ let h="FE0501";
+ for(const c of ds)h+="0"+c;
+ cmd(h+"FF");
+}
+async function tick(){if(busy)return;busy=true;try{await refresh(1);}catch(e){}busy=false;}
+(function(){
+ let h="";
+ for(let i=1;i<=CFG.probes;i++)h+='<div class="tile"><span class="lbl">PROBE '+i+'</span><div class="v" id="p'+i+'">—</div></div>';
+ $("probes").innerHTML=h;
+ h="";
+ for(const p of [["pf","FAN"],["pa","AUGER"],["pp","PRIME"],["pi","IGNITER"]])h+='<span id="'+p[0]+'" class="pill">'+p[1]+'</span>';
+ $("pills").innerHTML=h;
+ h="";
+ for(const k of ["err1","err2","err3","highTempErr","fanErr","hotErr","motorErr","erL","noPellets"])h+='<span id="f-'+k+'" class="chip">'+k+'</span>';
+ $("faults").innerHTML=h;
+ h="";
+ for(let t=CFG.min;t<=CFG.max;t+=5)h+='<button class="'+(INC.indexOf(t)>=0?"v":"d")+'" data-t="'+t+'">'+t+'</button>';
+ $("lad").innerHTML=h;
+ $("lad").addEventListener("click",function(e){const b=e.target.closest("button");if(b)setT(b.getAttribute("data-t"));});
+ $("go").addEventListener("click",function(){setT($("tin").value);});
+ $("tin").addEventListener("keydown",function(e){if(e.key==="Enter")setT($("tin").value);});
+ $("boff").addEventListener("click",function(){cmd("FE0102FF");});
+ $("bgon").addEventListener("click",function(){if(F&&F.moduleIsOn===true){msg("already on");return;}for(const k of ["noPellets","highTempErr","erL","fanErr","motorErr","hotErr"])if(F&&F[k]===true){msg("refused: "+k);return;}if(!confirm("Start the grill? Lid must be open and the burn pot clear."))return;cmd("FE0101FF");});
+ $("bpon").addEventListener("click",function(){cmd("FE0801FF");});
+ $("bpoff").addEventListener("click",function(){cmd("FE0800FF");});
+ if(CFG.lights){
+  $("lbox").className="";
+  $("blon").addEventListener("click",function(){cmd("FE0201FF");});
+  $("bloff").addEventListener("click",function(){cmd("FE0202FF");});
+ }
+ $("ttl").textContent=CFG.model+" · "+CFG.board+" · "+location.host;
+ tick();
+ setInterval(tick,3000);
+})();
+</script>
+</body>
+</html>
